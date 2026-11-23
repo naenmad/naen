@@ -5,7 +5,7 @@ const sections = [
   { id: 'top', index: '00', label: 'Opening', note: 'Overview' },
   { id: 'about', index: '01', label: 'About', note: 'Who I am, and where' },
   { id: 'principles', index: '02', label: 'Principles', note: 'How I try to work' },
-  { id: 'notes', index: '03', label: 'Notes', note: 'A few things I notice' },
+  { id: 'notes', index: '03', label: 'Notes', note: 'A few things I return to' },
   { id: 'elsewhere', index: '04', label: 'Elsewhere', note: 'CV, code, and contact' },
 ];
 ---
@@ -225,7 +225,7 @@ const sections = [
       const match = link.getAttribute('data-section-link') === id;
       link.classList.toggle('is-active', match);
       if (match) {
-        link.setAttribute('aria-current', 'true');
+        link.setAttribute('aria-current', 'location');
       } else {
         link.removeAttribute('aria-current');
       }
@@ -234,11 +234,21 @@ const sections = [
     desktopLinks.forEach((link) => {
       const match = link.getAttribute('data-nav-link') === id;
       link.classList.toggle('is-active', match);
+      if (match) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
 
     dialogLinks.forEach((link) => {
       const match = link.getAttribute('data-index-link') === id;
       link.classList.toggle('is-active', match);
+      if (match) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   };
 

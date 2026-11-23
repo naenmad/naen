@@ -150,6 +150,8 @@ MOTION is 2. Motion is atmospheric but restrained.
 
 Write in a first-person voice that is quiet, direct, and specific.
 
+The register is inward and slightly archaic in cadence, but never ornate. Controls, navigation, and error recovery stay in plain modern English.
+
 - Explain what was built, why a decision was made, and what the person contributed.
 - Let the technical detail and the personal reflection sit next to each other without forcing either one to sound grand.
 - Use Indonesian, English, or a deliberate combination only after the language choice is confirmed. Do not mix languages randomly.
@@ -216,3 +218,7 @@ The universe and cat concepts define the direction. The approved asset for this 
 - **404 sky:** the missing page reuses the same scene and type, with one cat, a constellation, and real exits, because a generic error card would break the place.
 - **Share card:** a 1200 by 630 image carries the wordmark, the opening line, and the cat for link previews, so the site looks like itself before it is opened.
 - **Solid mobile header:** the mobile bar is solid rather than a gradient fade, because a fade left half-cut headings ghosting under the fixed chrome at the page end.
+- **Inward, slightly archaic register:** the owner asked for an INFJ voice with a touch of age. The prose leans reflective and values-first, while labels and controls stay plain; no thee/thou or fantasy diction, because clarity outranks costume.
+- **Moon readout glyph:** a small phase icon beside the hero's phase name turns the observatory line into an instrument; it shares the same lunar calculation as the About moon.
+- **Constellation draw:** the hero's three-point mark draws once on arrival, then rests; reduced motion shows the finished mark.
+- **Bogor and Karawang:** the readout, footer, and structured data name both places, not Bogor alone; the location stays compact in the coordinate-style line.

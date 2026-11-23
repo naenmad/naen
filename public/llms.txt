@@ -1,0 +1,14 @@
+# naen.me
+
+> Personal site of Ahmad Zulkarnaen (naen), a full-stack and mobile developer in Bogor and Karawang, Indonesia. The page holds an opening, an about, three working principles, a few notes, and links elsewhere.
+
+## Canonical
+
+- [Home](https://naen.me/): the whole page.
+
+## Elsewhere
+
+- [CV](https://rx.cv/naenmad)
+- [LinkedIn](https://linkedin.com/in/naen)
+- [GitHub](https://github.com/naenmad)
+- Email: azulkarnaen@outlook.com

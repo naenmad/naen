@@ -3,12 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import CosmicScene from '../components/CosmicScene.astro';
-import { illuminatedFraction, moonAge, moonLitPath } from '../scripts/lunar';
+import { illuminatedFraction, moonAge, moonLitPath, phaseName } from '../scripts/lunar';
 
 // The first paint carries the moon of the build day. A small client script corrects it
 // for the visitor, so the shape is never a generic crescent.
 const moonAgeNow = moonAge(new Date());
 const moonPath = moonLitPath(moonAgeNow);
+const moonIconPath = moonLitPath(moonAgeNow, 16, 16, 13);
 const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
 ---
 
@@ -38,9 +39,19 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
               <p class="observatory">
                 <span>Bogor</span>
                 <span class="observatory__sep" aria-hidden="true">·</span>
+                <span>Karawang</span>
+                <span class="observatory__sep" aria-hidden="true">·</span>
                 <span data-observatory-time>--:-- WIB</span>
                 <span class="observatory__sep" aria-hidden="true">·</span>
-                <span data-observatory-moon>Night sky</span>
+                <span class="observatory__moon">
+                  <svg class="observatory__moon-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <g transform="rotate(180 16 16)">
+                      <circle class="observatory__moon-disc" cx="16" cy="16" r="13" />
+                      <path class="observatory__moon-lit" data-observatory-moon-path d={moonIconPath} style={`opacity:${moonLit ? '1' : '0'}`} />
+                    </g>
+                  </svg>
+                  <span data-observatory-moon>{phaseName(moonAgeNow)}</span>
+                </span>
               </p>
 
               <h1 id="intro-title" class="intro-title">
@@ -49,12 +60,12 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
               </h1>
 
               <p class="intro-lead">
-                Laravel on the server, Next.js on the web, Flutter in your pocket. I care about systems that stay readable and reliable long after release.
+                Laravel on the server, Next.js on the web, Flutter in your pocket. I care for systems that remain readable and reliable long after release.
               </p>
 
               <div class="hero-actions">
                 <a class="action-primary" href="https://rx.cv/naenmad" target="_blank" rel="noreferrer">Read the CV</a>
-                <a class="action-secondary" href="#elsewhere">Get in touch</a>
+                <a class="action-secondary" href="#elsewhere">Write to me</a>
                 <a class="action-quiet" href="https://github.com/naenmad" target="_blank" rel="noreferrer">
                   GitHub
                   <ArrowIcon />
@@ -125,7 +136,10 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
                 I am Ahmad Zulkarnaen, a full-stack and mobile developer working between Bogor and Karawang, Indonesia. Most of what I build is end to end: a Laravel or REST backend, a Next.js interface, a Flutter app in someone's pocket.
               </p>
               <p>
-                Away from the editor I spend a lot of time outside after dark, and the rest with whichever cat has found the warmest chair. This page is the quiet side of my work. The history, the projects, and the code live in Elsewhere.
+                I would rather the work be trusted than admired.
+              </p>
+              <p>
+                When the editor is closed I take to the open air after dark, and spend the rest of the evening with whichever cat has claimed the warmest chair. This page is the quiet side of my work. The history, the projects, and the code live in Elsewhere.
               </p>
             </div>
           </div>
@@ -162,21 +176,21 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
                 <span class="principle__index" aria-hidden="true">01</span>
                 <div class="principle__body">
                   <h3 class="principle__title">Readable over clever.</h3>
-                  <p class="principle__text">If a line needs a comment to explain why it is smart, it is usually the wrong line. I write for the person who opens the file next, who is often me in six months.</p>
+                  <p class="principle__text">If a line needs a comment to justify its cleverness, it is seldom the right line. I write for the one who opens the file next, who is often myself in six months.</p>
                 </div>
               </li>
               <li class="principle">
                 <span class="principle__index" aria-hidden="true">02</span>
                 <div class="principle__body">
                   <h3 class="principle__title">Keep the boring parts boring.</h3>
-                  <p class="principle__text">Auth, migrations, and deploys should be predictable. The interesting effort belongs in the product, not in a homemade way to do what the framework already does well.</p>
+                  <p class="principle__text">Auth, migrations, and deploys ought to be predictable. The interesting effort belongs in the product, not in a homemade way of doing what the framework already does well.</p>
                 </div>
               </li>
               <li class="principle">
                 <span class="principle__index" aria-hidden="true">03</span>
                 <div class="principle__body">
                   <h3 class="principle__title">Watch it after release.</h3>
-                  <p class="principle__text">The launch is a moment. The ordinary Tuesday is the test. I care about logs, empty states, and the small edges that only appear once people use the thing.</p>
+                  <p class="principle__text">The launch is but a moment. The ordinary Tuesday is the test. I care for logs, empty states, and the small edges that appear only once people use the thing.</p>
                 </div>
               </li>
             </ol>
@@ -211,14 +225,14 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         <div class="section-content">
           <div class="section-head">
             <p class="section-kicker"><span class="kicker-index" aria-hidden="true">03</span> Notes</p>
-            <h2 id="notes-title" class="section-title">A few things I keep noticing.</h2>
+            <h2 id="notes-title" class="section-title">A few things I keep returning to.</h2>
           </div>
 
           <div class="section-body">
             <div class="note-list">
               <article class="note note--lead">
                 <h3 class="note__title">Quiet software</h3>
-                <p class="note__text">The best compliment a system can get is that nobody talks about it. It does the ordinary thing every day, and leaves people free to think about something else.</p>
+                <p class="note__text">The finest praise a system can receive is that no one speaks of it. It does the ordinary thing every day, and leaves people free to think of something else.</p>
               </article>
               <article class="note">
                 <h3 class="note__title">Looking up</h3>
@@ -226,7 +240,7 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
               </article>
               <article class="note">
                 <h3 class="note__title">A cat in the room</h3>
-                <p class="note__text">A cat is a useful reminder that attention is a choice. It gives it to one thing at a time, and never pretends to be interested in everything.</p>
+                <p class="note__text">A cat is a patient reminder that attention is a choice. It gives itself to one thing at a time, and never pretends an interest in everything.</p>
               </article>
             </div>
           </div>
@@ -254,7 +268,7 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
 
           <div class="section-body">
             <p class="elsewhere-lead">
-              The full history, the selected projects, and the code are easier to read where they already are. This page stays small on purpose.
+              The fuller history, the chosen projects, and the code are best read where they already live. This page stays small on purpose.
             </p>
 
             <ul class="elsewhere-list" aria-label="CV, profiles, and contact">
@@ -310,7 +324,7 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
             </div>
 
             <p class="site-footer__colophon">
-              Built slowly under dark skies with Astro and TypeScript. Hosted on Cloudflare Pages.
+              Built slowly beneath dark skies with Astro and TypeScript. Hosted on Cloudflare Pages.
             </p>
           </div>
         </footer>

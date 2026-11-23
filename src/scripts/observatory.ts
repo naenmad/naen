@@ -4,7 +4,8 @@ import { illuminatedFraction, moonAge, moonLitPath, phaseName } from './lunar';
 export const initObservatory = () => {
   const timeEl = document.querySelector<HTMLElement>('[data-observatory-time]');
   const moonEl = document.querySelector<HTMLElement>('[data-observatory-moon]');
-  if (!timeEl && !moonEl) return;
+  const moonPathEl = document.querySelector<SVGPathElement>('[data-observatory-moon-path]');
+  if (!timeEl && !moonEl && !moonPathEl) return;
 
   let clock: Intl.DateTimeFormat | null = null;
   try {
@@ -20,8 +21,13 @@ export const initObservatory = () => {
 
   const update = () => {
     const now = new Date();
+    const age = moonAge(now);
     if (timeEl && clock) timeEl.textContent = `${clock.format(now)} WIB`;
-    if (moonEl) moonEl.textContent = phaseName(moonAge(now));
+    if (moonEl) moonEl.textContent = phaseName(age);
+    if (moonPathEl) {
+      moonPathEl.setAttribute('d', moonLitPath(age, 16, 16, 13));
+      moonPathEl.style.opacity = illuminatedFraction(age) < 0.01 ? '0' : '1';
+    }
   };
 
   update();
