@@ -7,6 +7,7 @@ export const initSkyWishes = () => {
 
   let wishTimer = 0;
   let catTimer = 0;
+  let wishCount = 0;
 
   const send = (x: number, y: number) => {
     wish.classList.remove('is-flying');
@@ -26,9 +27,14 @@ export const initSkyWishes = () => {
   };
 
   document.addEventListener('click', (event) => {
-    if (reduced.matches || event.defaultPrevented) return;
+    if (event.defaultPrevented) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('a, button, input, textarea, select, dialog, header, nav, footer')) return;
+
+    wishCount += 1;
+    if (wishCount === 3) document.body.classList.add('is-looking-up');
+
+    if (reduced.matches) return;
     send(event.clientX, event.clientY);
   });
 };

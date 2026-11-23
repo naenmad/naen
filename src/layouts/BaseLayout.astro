@@ -402,6 +402,14 @@ const structuredData = {
     </script>
 
     <script>
+      import { initConsoleNote } from '../scripts/console-note';
+      import { initSkySecrets } from '../scripts/sky-secrets';
+
+      initConsoleNote();
+      initSkySecrets();
+    </script>
+
+    <script>
       // Dawn arrives with the last scroll: the arc stays dark until the page is nearly over.
       const dawn = document.querySelector<HTMLElement>('[data-dawn]');
       if (dawn) {

@@ -297,6 +297,61 @@ input:focus-visible {
   animation-delay: 13s;
 }
 
+/* The word "night" sends a short shower, then the sky returns to its silence. */
+.meteor--shower {
+  top: 18%;
+  left: 8%;
+  width: clamp(4rem, 8vw, 7rem);
+  transform: rotate(24deg);
+  animation: none;
+}
+
+.meteor--shower-b {
+  top: 32%;
+  left: 52%;
+  width: clamp(3rem, 6vw, 5rem);
+  transform: rotate(31deg);
+}
+
+.meteor--shower-c {
+  top: 10%;
+  left: 70%;
+  width: clamp(2.5rem, 5vw, 4rem);
+  transform: rotate(17deg);
+}
+
+.cosmic-scene.is-meteor-shower .meteor--shower-a {
+  animation: shower-pass 1.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0s forwards;
+}
+
+.cosmic-scene.is-meteor-shower .meteor--shower-b {
+  animation: shower-pass 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) 0.25s forwards;
+}
+
+.cosmic-scene.is-meteor-shower .meteor--shower-c {
+  animation: shower-pass 1.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.5s forwards;
+}
+
+@keyframes shower-pass {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.9;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    translate: 34vw 13vh;
+    opacity: 0;
+  }
+}
+
 /* A wish: the streak a click sends across the sky. */
 .wish {
   position: absolute;
@@ -391,6 +446,47 @@ input:focus-visible {
     rgb(4 7 15 / 0.24) 80%,
     rgb(4 7 15 / 0.44) 100%
   );
+}
+
+/* A hidden constellation, revealed by three wishes or by the console. */
+.hidden-constellation {
+  position: absolute;
+  top: 12%;
+  right: 1.5%;
+  width: 5rem;
+  height: auto;
+  color: rgb(238 242 246 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+
+@media (min-width: 960px) {
+  .hidden-constellation {
+    right: 6%;
+    width: 7rem;
+  }
+}
+
+.hidden-constellation path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+
+.hidden-constellation circle {
+  fill: currentColor;
+}
+
+.is-looking-up .hidden-constellation {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hidden-constellation {
+    transition: none;
+  }
 }
 
 /* The last stretch of the page sits closer to dawn. The arc is a hairline over a
@@ -2410,8 +2506,8 @@ input:focus-visible {
 }
 
 /* ==========================================================================
-   NOT FOUND
-   The missing page keeps the same sky, a smaller frame, and a way home.
+   NOT FOUND / HIDDEN ROOM
+   The missing page and the secret room share one quiet frame.
    ========================================================================== */
 .lost-sky {
   display: flex;

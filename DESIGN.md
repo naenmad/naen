@@ -222,3 +222,4 @@ The universe and cat concepts define the direction. The approved asset for this 
 - **Moon readout glyph:** a small phase icon beside the hero's phase name turns the observatory line into an instrument; it shares the same lunar calculation as the About moon.
 - **Constellation draw:** the hero's three-point mark draws once on arrival, then rests; reduced motion shows the finished mark.
 - **Bogor and Karawang:** the readout, footer, and structured data name both places, not Bogor alone; the location stays compact in the coordinate-style line.
+- **Quiet secrets:** a console letter, three wishes, the word "night", and a noindex `/beneath` room reward curiosity. The hidden constellation is the shared reward; reduced motion gets the static version, and the hidden page stays outside the sitemap.
