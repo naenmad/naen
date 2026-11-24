@@ -394,6 +394,12 @@ const structuredData = {
     </script>
 
     <script>
+      import { initNebulaDither } from '../scripts/nebula-dither';
+
+      initNebulaDither();
+    </script>
+
+    <script>
       import { initSkyWishes } from '../scripts/sky-wish';
       import { initMeteorWatch } from '../scripts/meteor-watch';
 
@@ -413,11 +419,19 @@ const structuredData = {
       // Dawn arrives with the last scroll: the arc stays dark until the page is nearly over.
       const dawn = document.querySelector<HTMLElement>('[data-dawn]');
       if (dawn) {
+        const footer = document.querySelector<HTMLElement>('.site-footer');
+
         const paintDawn = () => {
           const max = document.documentElement.scrollHeight - window.innerHeight;
           const progress = max > 0 ? window.scrollY / max : 0;
           const value = Math.max(0, Math.min(1, (progress - 0.38) / 0.62));
-          dawn.style.setProperty('--dawn', value.toFixed(3));
+
+          // The closing photograph is the horizon now, so the drawn arc retires
+          // as the footer comes into view instead of crossing the new scene.
+          const gap = footer ? footer.getBoundingClientRect().top - window.innerHeight : 600;
+          const retire = Math.max(0, Math.min(1, gap / 420));
+
+          dawn.style.setProperty('--dawn', (value * retire).toFixed(3));
         };
 
         window.addEventListener('scroll', paintDawn, { passive: true });

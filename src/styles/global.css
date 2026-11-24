@@ -172,6 +172,19 @@ input:focus-visible {
   z-index: 3;
 }
 
+/* A fine, static grain over the sky. It gives the flat colour a surface without
+   adding a single animated pixel, and it sits above the scene but under the page. */
+.night-sky::after {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  content: '';
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
 /* Oversized so a plane can drift without exposing an edge. */
 .sky-layer {
   position: absolute;
@@ -185,12 +198,23 @@ input:focus-visible {
   inset: 0;
 }
 
-/* Plane 1: cold gas, the colour the night is made of. */
+/* Plane 1: cold gas, the colour the night is made of. The CSS gradient is the
+   no-JavaScript floor; the canvas above it is an ordered dither of the same field,
+   so the gas reads as printed grain instead of a smooth screen glow. */
 .sky-plate--nebula {
   background:
-    radial-gradient(ellipse 44% 30% at 16% 70%, rgb(36 63 115 / 0.34), transparent 72%),
-    radial-gradient(ellipse 36% 24% at 82% 20%, rgb(73 108 167 / 0.24), transparent 74%),
-    radial-gradient(ellipse 30% 18% at 58% 88%, rgb(73 108 167 / 0.14), transparent 76%);
+    radial-gradient(ellipse 44% 30% at 16% 70%, rgb(36 63 115 / 0.2), transparent 72%),
+    radial-gradient(ellipse 36% 24% at 82% 20%, rgb(73 108 167 / 0.16), transparent 74%),
+    radial-gradient(ellipse 30% 18% at 58% 88%, rgb(73 108 167 / 0.1), transparent 76%);
+}
+
+.nebula-dither {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0.32;
 }
 
 /* Plane 2: the galaxy band. A soft strip whose ends fade into the sky, with star
@@ -624,7 +648,7 @@ input:focus-visible {
 .hero-note .cat-image-layer {
   position: relative;
   z-index: 2;
-  width: min(16rem, 100%);
+  width: min(11.5rem, 100%);
   aspect-ratio: 1;
   margin-top: 0.25rem;
   transform-origin: center center;
@@ -637,6 +661,7 @@ input:focus-visible {
   width: 100%;
   height: auto;
   display: block;
+  opacity: 0.9;
   filter: drop-shadow(0 16px 28px rgba(3, 5, 11, 0.88)) drop-shadow(0 2px 10px rgba(3, 5, 11, 0.6));
 }
 
@@ -1693,17 +1718,12 @@ input:focus-visible {
   }
 }
 
-/* Desktop Presentation Mode: 1 Section = 1 Page Snap */
+/* Sections flow as one continuous night. Each section keeps its own breathing
+   room, so the page has an editorial rhythm instead of five equal slides. */
 @media (min-width: 960px) and (min-height: 600px) {
   html {
-    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
     overflow-y: scroll;
-    height: 100%;
-  }
-
-  body {
-    height: 100%;
   }
 
   .night-sky > main {
@@ -1711,25 +1731,35 @@ input:focus-visible {
   }
 
   .section {
-    height: 100svh;
-    min-height: 100svh;
-    max-height: 100svh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    padding-top: calc(var(--header-h) + 7rem);
+    padding-bottom: 7rem;
+    scroll-margin-top: var(--header-h);
+  }
+
+  .section--hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 100svh;
     padding-top: var(--header-h);
-    padding-bottom: 1.5rem;
-    overflow: visible;
+    padding-bottom: 5rem;
+  }
+
+  #about {
+    padding-block: 8.5rem 7rem;
+  }
+
+  #principles {
+    padding-block: 6rem 7rem;
+  }
+
+  #notes {
+    padding-block: 9rem 7rem;
   }
 
   .section--elsewhere {
-    height: auto;
-    min-height: 100svh;
-    max-height: none;
-    scroll-snap-align: end;
-    justify-content: space-between;
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 5rem);
     padding-bottom: 0;
   }
 }
@@ -1770,6 +1800,63 @@ input:focus-visible {
   }
 }
 
+/* A section reads as a spread, not a column: the title holds the left margin
+   while the text keeps to the right. The hairline runs across both. */
+@media (min-width: 1100px) {
+  #about .section-content,
+  #principles .section-content,
+  #notes .section-content,
+  .section--elsewhere .section-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 4.5rem;
+    align-items: start;
+  }
+
+  #about .section-rule,
+  #principles .section-rule,
+  #notes .section-rule,
+  .section--elsewhere .section-rule {
+    grid-column: 1 / -1;
+  }
+
+  #about .section-head,
+  #principles .section-head,
+  #notes .section-head,
+  .section--elsewhere .section-head {
+    position: sticky;
+    top: calc(var(--header-h) + 3.5rem);
+    margin-bottom: 0;
+  }
+
+  /* The spread already fills the width, so the big about moon would sit behind
+     the prose. The hero keeps the small phase instrument instead. */
+  .about-moon {
+    display: none;
+  }
+
+  /* Right-hand companions rest below the rule, clear of the label. */
+  .section-cat-flyer--principles,
+  .section-cat-flyer--elsewhere {
+    top: calc(var(--header-h) + 1.75rem);
+  }
+
+  /* The list sits in one wide column now, so titles go above their text
+     instead of stealing width from it. */
+  #principles .principle__body {
+    display: block;
+  }
+
+  #principles .principle__title {
+    margin: 0 0 0.45rem;
+  }
+
+  #principles .principle-list,
+  #elsewhere .elsewhere-list {
+    border-top: 0;
+  }
+}
+
 /* Section Content Elevation (over background flyers) */
 .section-head,
 .section-body {
@@ -1788,6 +1875,26 @@ input:focus-visible {
   }
 }
 
+/* The section label sits on a hairline, like the head of a printed plate.
+   Each section states where it begins instead of floating in the open sky. */
+.section-rule {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0 0 2.25rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgb(238 242 246 / 0.09);
+}
+
+.section-rule__label {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .section-kicker {
   display: inline-flex;
   align-items: center;
@@ -1803,11 +1910,12 @@ input:focus-visible {
 
 .kicker-index {
   display: inline-block;
-  padding: 0.15rem 0.4rem;
-  background: rgba(24, 34, 54, 0.8);
-  border: 1px solid var(--frost-soft);
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--frost);
 }
 
 .section-title {
@@ -1859,6 +1967,84 @@ input:focus-visible {
 /* ==========================================================================
    SECTION 00: HERO
    ========================================================================== */
+/* The opening is seen through an instrument: a hairline frame with registration
+   marks and two measured labels. It gives the empty sky an edge to sit inside. */
+.hero-frame {
+  position: absolute;
+  inset: -0.85rem 0.4rem;
+  z-index: 1;
+  border: 1px solid rgb(238 242 246 / 0.1);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .hero-frame {
+    inset: -1.75rem 1rem;
+    border-radius: 18px;
+  }
+}
+
+.hero-frame__tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid rgb(238 242 246 / 0.32);
+}
+
+.hero-frame__tick--tl {
+  top: 9px;
+  left: 9px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.hero-frame__tick--tr {
+  top: 9px;
+  right: 9px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.hero-frame__tick--bl {
+  bottom: 9px;
+  left: 9px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.hero-frame__tick--br {
+  bottom: 9px;
+  right: 9px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.hero-frame__label {
+  position: absolute;
+  top: -1.4rem;
+  font-family: var(--display);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(184 198 217 / 0.6);
+}
+
+@media (max-width: 639px) {
+  .hero-frame__label {
+    display: none;
+  }
+}
+
+.hero-frame__label--start {
+  left: 0.2rem;
+}
+
+.hero-frame__label--end {
+  right: 0.2rem;
+}
+
 .hero-grid {
   display: grid;
   gap: 2rem;
@@ -1870,6 +2056,10 @@ input:focus-visible {
   .hero-grid {
     grid-template-columns: minmax(0, 1.18fr) minmax(16rem, 0.72fr);
     gap: 3.5rem;
+  }
+
+  .hero-note {
+    align-items: flex-end;
   }
 }
 
@@ -2148,8 +2338,8 @@ input:focus-visible {
 .about-moon {
   position: absolute;
   top: 50%;
-  right: 5vw;
-  width: min(20rem, 22vw);
+  right: 8vw;
+  width: min(16rem, 18vw);
   height: auto;
   transform: translateY(-50%) translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(var(--ds, 1)) rotate(var(--dr, 0deg));
   transform-origin: center;
@@ -2166,7 +2356,7 @@ input:focus-visible {
 
 .about-moon__lit {
   fill: url(#about-moon-lit);
-  stroke: rgb(238 242 246 / 0.3);
+  stroke: rgb(238 242 246 / 0.2);
   stroke-width: 1;
   stroke-linejoin: round;
 }
@@ -2442,40 +2632,117 @@ input:focus-visible {
   }
 }
 
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
+/* The page ends on a ridge: a photographic night band replaces the flat ending.
+   Text sits on the dark hill, the silhouette keeps the right side for itself. */
 .site-footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
   width: 100%;
-  border-top: 1px solid var(--frost-soft);
-  padding-block: 1.25rem;
-  margin-top: 2.5rem;
+  min-height: clamp(20rem, 30vw, 27rem);
+  margin-top: 4rem;
+  padding-block: 0;
+  overflow: hidden;
   font-size: 0.84rem;
   color: var(--muted);
 }
 
+.site-footer__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--sky);
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 58%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 58%);
+}
+
+/* Hold the photograph down to the page's own night: less brightness keeps the
+   sky smooth, so the scene reads as a silhouette instead of a pasted image. */
+.site-footer__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  filter: brightness(0.6) contrast(1.06) saturate(0.85);
+}
+
+.site-footer__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* A bottom scrim keeps the closing text clear of the ridge. The top has no
+   scrim: the media mask lets the page's own sky and grain continue into it. */
+.site-footer::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(5 8 15 / 0.82) 0%, rgb(5 8 15 / 0.3) 20%, rgb(5 8 15 / 0) 42%);
+}
+
+/* The same grain as the sky, so the photograph belongs to the page. */
+.site-footer::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: '';
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
 .site-footer__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
+  flex-direction: column;
+  gap: 0.9rem;
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding: 2.5rem 1.25rem 2rem;
   box-sizing: border-box;
+}
+
+/* On a phone the band becomes a caption above the ridge: words on the sky,
+   the cat and the hills left visible underneath. */
+@media (max-width: 767px) {
+  .site-footer {
+    min-height: 25rem;
+    align-items: flex-start;
+  }
+
+  .site-footer__inner {
+    gap: 0.7rem;
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .site-footer::before {
+    background: none;
+  }
+
+  .site-footer__media {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 62%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 62%);
+  }
 }
 
 @media (min-width: 640px) {
   .site-footer__inner {
-    padding-inline: 2rem;
+    padding: 3rem 2rem 2.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .site-footer__inner {
-    padding-inline: 3rem;
+    padding: 3.5rem 3rem 2.5rem;
   }
 }
 

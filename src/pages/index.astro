@@ -27,6 +27,15 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
       <!-- 00: Opening -->
       <section id="top" class="section section--hero is-section-active was-active" aria-labelledby="intro-title">
         <div class="section-content">
+          <div class="hero-frame" aria-hidden="true">
+            <span class="hero-frame__tick hero-frame__tick--tl"></span>
+            <span class="hero-frame__tick hero-frame__tick--tr"></span>
+            <span class="hero-frame__tick hero-frame__tick--bl"></span>
+            <span class="hero-frame__tick hero-frame__tick--br"></span>
+            <span class="hero-frame__label hero-frame__label--start">6.60 S / 106.80 E</span>
+            <span class="hero-frame__label hero-frame__label--end">Looking up</span>
+          </div>
+
           <div class="hero-grid">
             <div class="foreground-parallax" data-hero-drift>
               <p class="intro-meta-line">
@@ -112,9 +121,9 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         <svg class="about-moon" viewBox="0 0 400 400" data-drift="70" data-scale="0.08" data-rotate="2" data-pointer="10" data-moon-phase aria-hidden="true" focusable="false">
           <defs>
             <radialGradient id="about-moon-lit" cx="42%" cy="38%" r="70%">
-              <stop offset="0" stop-color="rgba(238,242,246,0.22)" />
-              <stop offset="0.68" stop-color="rgba(238,242,246,0.1)" />
-              <stop offset="1" stop-color="rgba(238,242,246,0.04)" />
+              <stop offset="0" stop-color="rgba(238,242,246,0.1)" />
+              <stop offset="0.68" stop-color="rgba(238,242,246,0.05)" />
+              <stop offset="1" stop-color="rgba(238,242,246,0.02)" />
             </radialGradient>
           </defs>
           <!-- Bogor sits south of the equator, so the lit side is mirrored. -->
@@ -125,8 +134,12 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         </svg>
 
         <div class="section-content">
+          <div class="section-rule">
+            <span class="kicker-index" aria-hidden="true">01</span>
+            <span class="section-rule__label">About</span>
+          </div>
+
           <div class="section-head">
-            <p class="section-kicker"><span class="kicker-index" aria-hidden="true">01</span> About</p>
             <h2 id="about-title" class="section-title">Curious about how complex systems hold together.</h2>
           </div>
 
@@ -165,8 +178,12 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         </div>
 
         <div class="section-content">
+          <div class="section-rule">
+            <span class="kicker-index" aria-hidden="true">02</span>
+            <span class="section-rule__label">Principles</span>
+          </div>
+
           <div class="section-head">
-            <p class="section-kicker"><span class="kicker-index" aria-hidden="true">02</span> Principles</p>
             <h2 id="principles-title" class="section-title">How I try to work.</h2>
           </div>
 
@@ -223,8 +240,12 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         </div>
 
         <div class="section-content">
+          <div class="section-rule">
+            <span class="kicker-index" aria-hidden="true">03</span>
+            <span class="section-rule__label">Notes</span>
+          </div>
+
           <div class="section-head">
-            <p class="section-kicker"><span class="kicker-index" aria-hidden="true">03</span> Notes</p>
             <h2 id="notes-title" class="section-title">A few things I keep returning to.</h2>
           </div>
 
@@ -261,8 +282,12 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         </div>
 
         <div class="section-content section-content--elsewhere">
+          <div class="section-rule">
+            <span class="kicker-index" aria-hidden="true">04</span>
+            <span class="section-rule__label">Elsewhere</span>
+          </div>
+
           <div class="section-head">
-            <p class="section-kicker"><span class="kicker-index" aria-hidden="true">04</span> Elsewhere</p>
             <h2 id="elsewhere-title" class="section-title">The rest lives elsewhere.</h2>
           </div>
 
@@ -314,6 +339,13 @@ const moonLit = illuminatedFraction(moonAgeNow) >= 0.01;
         </div>
 
         <footer class="site-footer" role="contentinfo">
+          <div class="site-footer__media" aria-hidden="true">
+            <picture>
+              <source media="(max-width: 767px)" srcset="/footer-night-portrait.webp" type="image/webp" />
+              <img src="/footer-night.webp" alt="" width="1920" height="624" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
           <div class="site-footer__inner">
             <div class="site-footer__brand">
               <a class="wordmark wordmark--footer" href="#top">

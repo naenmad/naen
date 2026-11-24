@@ -78,7 +78,9 @@ const bandStars = Array.from({ length: 310 }, (_, index) => {
 
 <div class="cosmic-scene" aria-hidden="true">
   <div class="sky-layer sky-layer--nebula" data-rate="12" data-touch="static">
-    <div class="sky-plate sky-plate--nebula"></div>
+    <div class="sky-plate sky-plate--nebula">
+      <canvas class="nebula-dither" data-nebula-dither aria-hidden="true"></canvas>
+    </div>
   </div>
 
   <div class="sky-layer sky-layer--band" data-rate="26" data-touch="static">

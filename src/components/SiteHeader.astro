@@ -252,24 +252,43 @@ const sections = [
     });
   };
 
-  // IntersectionObserver for tracking active section and triggering transitions
-  if ('IntersectionObserver' in window && sectionEls.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-10% 0px -10% 0px',
-        threshold: 0.15,
-      }
-    );
+  // The page flows continuously, so more than one section can be on screen.
+  // The active one is the section under the reading line, not the last to scroll by.
+  let activeFrame = 0;
 
-    sectionEls.forEach((el) => observer.observe(el));
-  }
+  const pickActiveSection = () => {
+    activeFrame = 0;
+    if (sectionEls.length === 0) return;
+
+    const marker = window.innerHeight * 0.42;
+    let best = sectionEls[0];
+    let bestDistance = Number.POSITIVE_INFINITY;
+
+    for (const el of sectionEls) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= marker && rect.bottom > marker) {
+        best = el;
+        bestDistance = 0;
+        break;
+      }
+
+      const distance = Math.min(Math.abs(rect.top - marker), Math.abs(rect.bottom - marker));
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = el;
+      }
+    }
+
+    if (best && best.id !== currentActiveId) setActiveSection(best.id);
+  };
+
+  const requestActiveCheck = () => {
+    if (!activeFrame) activeFrame = requestAnimationFrame(pickActiveSection);
+  };
+
+  window.addEventListener('scroll', requestActiveCheck, { passive: true });
+  window.addEventListener('resize', requestActiveCheck, { passive: true });
+  requestActiveCheck();
 
   // Set initial active state based on hash or top
   const initialHash = window.location.hash.replace('#', '');
