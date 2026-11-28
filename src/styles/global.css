@@ -2400,6 +2400,62 @@ input:focus-visible {
   max-width: 46rem;
 }
 
+/* About Archive Window Frame */
+.about-archive {
+  margin: 2.25rem 0 0;
+  border: 1px solid var(--frost-soft);
+  border-radius: var(--radius-md);
+  background: rgba(11, 16, 32, 0.45);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(3, 5, 11, 0.6);
+  max-width: 44rem;
+}
+
+.about-archive__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.about-archive__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: brightness(0.92) contrast(1.04);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+.about-archive:hover .about-archive__img {
+  transform: scale(1.02);
+}
+
+.about-archive__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--frost-soft);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  background: rgba(5, 8, 15, 0.5);
+}
+
+.about-archive__coords {
+  color: var(--frost);
+}
+
+.about-archive__note {
+  color: var(--muted);
+}
+
 /* ==========================================================================
    SECTION 02: PRINCIPLES
    ========================================================================== */
@@ -2459,6 +2515,108 @@ input:focus-visible {
 
   .principle__title {
     margin: 0;
+  }
+}
+
+/* ==========================================================================
+   VISUAL INTERLUDE: THE OBSERVATORY RIDGE
+   ========================================================================== */
+.sky-interlude {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(16rem, 30vw, 26rem);
+  margin-block: clamp(3.5rem, 8vh, 6.5rem);
+  padding-block: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sky-interlude__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--sky);
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.sky-interlude__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+  filter: brightness(0.72) contrast(1.08) saturate(0.9);
+}
+
+.sky-interlude::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: '';
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.sky-interlude__caption {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.35rem 0.95rem;
+  background: rgba(5, 8, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--frost-soft);
+  border-radius: 9999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sky-interlude__tag {
+  color: var(--frost);
+  font-weight: 500;
+}
+
+.sky-interlude__sep {
+  opacity: 0.4;
+}
+
+.sky-interlude__label {
+  color: var(--paper);
+}
+
+@media (max-width: 767px) {
+  .sky-interlude {
+    min-height: 15rem;
+    margin-block: 2.5rem;
+  }
+
+  .sky-interlude__caption {
+    margin-bottom: 1rem;
+    font-size: 0.68rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .sky-interlude__media {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+
+  .about-archive__frame {
+    aspect-ratio: 4 / 3;
   }
 }
 
